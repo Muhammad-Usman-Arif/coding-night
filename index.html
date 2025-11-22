@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Tweet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Sweet tweet</div>
+                <div class="nav-links">
+                    <a href="#" id="home-link">Home</a>
+                    <a href="#" id="users-link">All Users</a>
+                    <a href="#" id="add-post-btn">Add Post</a>
+                    <a href="#" id="dashboard-link">Profile</a>
+                </div>
+                
+                <div class="user-info">
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+                        🌙
+                    </button>
+                    <div class="user-avatar" id="user-avatar"></div>
+                    <span id="username">Username</span>
+                    <button id="logout-btn" class="btn btn-primary">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3>Trending Topics</h3>
+                <ul >
+                    <li>#WebDevelopment</li>
+                    <li>#JavaScript</li>
+                    <li>#ResponsiveDesign</li>
+                    <li>#UIUX</li>
+                </ul>
+            </div>
+
+            <!-- Feed -->
+            <div class="feed">
+                <!-- Feed Controls -->
+                <div class="feed-controls">
+                    <div class="sort-options">
+                        <button class="sort-btn active" id="sort-newest">Newest First</button>
+                        <button class="sort-btn" id="sort-oldest">Oldest First</button>
+                    </div>
+                    <div class="new-posts-badge" id="new-posts-badge">
+                        New Posts Available!
+                    </div>
+                </div>
+                
+                <!-- Posts Container -->
+                <div id="posts-container">
+                    <!-- Posts will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Widgets -->
+            <div class="widgets">
+                <h3>Online Friends</h3>
+                <ul id="Onlinefriend">
+                    <li>John Doe</li>
+                    <li>Jane Smith</li>
+                    <li>Mike Johnson</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Post Modal -->
+    <div class="modal" id="add-post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Post</h3>
+                <button class="close-btn" id="close-add-post">&times;</button>
+            </div>
+            <form id="add-post-form">
+                <div class="form-group">
+                    <label class="form-label" for="post-content">What's on your mind?</label>
+                    <textarea class="form-input" id="post-content" rows="5" placeholder="Share your thoughts..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="post-image">Add Image (Optional)</label>
+                    <input type="file" class="form-input" id="post-image" accept="image/*">
+                    <img id="post-image-preview" class="image-preview">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Post</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Login</h3>
+                <button class="close-btn" id="close-login">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-username">Username</label>
+                    <input type="text" class="form-input" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" class="form-input" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <div class="auth-switch">
+                <p>Don't have an account? <a href="#" class="auth-link" id="show-signup">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Sign Up</h3>
+                <button class="close-btn" id="close-signup">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label class="form-label" for="signup-username">Username</label>
+                    <input type="text" class="form-input" id="signup-username" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-email">Email</label>
+                    <input type="email" class="form-input" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-password">Password</label>
+                    <input type="password" class="form-input" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-avatar">Profile Picture</label>
+                    <input type="file" class="form-input" id="signup-avatar" accept="image/*" required>
+                    <img id="avatar-preview" class="image-preview">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+            </form>
+            <div class="auth-switch">
+                <p>Already have an account? <a href="#" class="auth-link" id="show-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div class="container" id="dashboard-section" style="display: none;">
+        <h2>Your Profile</h2>
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="posts-count">0</div>
+                <div class="stat-label">Posts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="likes-count">0</div>
+                <div class="stat-label">Likes Received</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="comments-count">0</div>
+                <div class="stat-label">Comments</div>
+            </div>
+        </div>
+        <h3>Your Recent Posts</h3>
+        <div id="user-posts">
+            <!-- User posts will be displayed here -->
+        </div>
+    </div>
+
+    <!-- Users Section -->
+    <div class="container" id="users-section" style="display: none;">
+        <h2>All Users</h2>
+        <div class="users-list" id="users-list">
+            <!-- Users will be displayed here -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
